@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive winter postcard for Factory’s 12 Days of Guildmas.">
+  <title>Gingerbread Village | Factory Guildmas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="postcard">
+    <header class="postcard-header">
+      <div class="postcard-title">
+        <p class="postmark"><span aria-hidden="true">✳</span> 12 Days of Guildmas</p>
+        <h1>Gingerbread Village <small>- built with Factory Workstreams</small></h1>
+      </div>
+      <div class="postcard-controls" role="group" aria-label="Village controls">
+        <button class="postcard-button postcard-button--primary" id="add-house" type="button">
+          <span class="button-mark" aria-hidden="true">+</span> Add a house
+        </button>
+        <button class="postcard-button" id="theme-toggle" type="button" aria-label="Day mode" aria-pressed="false">
+          <span class="button-mark" aria-hidden="true">☀</span> Day mode
+        </button>
+        <button class="postcard-button" id="motion-toggle" type="button" aria-label="Pause motion" aria-pressed="false">
+          <span class="button-mark pause-mark" aria-hidden="true"></span> Pause motion
+        </button>
+      </div>
+    </header>
+
+    <div class="postcard-frame">
+      <section id="village-scene" aria-label="Illustrated gingerbread village" aria-describedby="village-guide">
+        <svg class="village-backdrop" viewBox="0 0 1200 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="village-sky" x2="0" y2="1">
+              <stop class="sky-top"/>
+              <stop offset="1" class="sky-horizon"/>
+            </linearGradient>
+            <linearGradient id="village-drift" x2="0" y2="1">
+              <stop class="drift-top"/>
+              <stop offset="1" class="drift-bottom"/>
+            </linearGradient>
+            <radialGradient id="village-moon-halo">
+              <stop stop-color="#f4e4b3" stop-opacity=".34"/>
+              <stop offset="1" stop-color="#f4e4b3" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="village-sun-halo">
+              <stop stop-color="#fff3ba" stop-opacity=".82"/>
+              <stop offset="1" stop-color="#fff3ba" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="village-paper" width="29" height="23" patternUnits="userSpaceOnUse">
+              <path d="M2 2h1m18 16h1m4-12h1m-16 7h1m-3 8h.7" stroke="#fff7df" stroke-linecap="round" opacity=".2"/>
+              <path d="M6 7h.6m8-5h.6m1 17h.6m11 1h.6" stroke="#102c2b" stroke-linecap="round" opacity=".23"/>
+            </pattern>
+            <g id="village-pine">
+              <path d="M-2 1h4l1 11h-6z" fill="#564d3d"/>
+              <path d="M0-76c5 15 12 25 17 31l-8-1c6 12 13 21 21 27l-14-1c5 8 13 15 21 20-24 4-52 4-74 0 10-6 18-13 22-20l-15 1c9-6 17-17 21-27l-8 1C-10-54-4-65 0-76z" class="pine-body"/>
+              <path d="M0-76c4 11 10 21 14 27l-8-2-6-5-7 5-7 2c6-8 11-16 14-27zM-24-22c12-4 18-5 24-10 7 5 16 6 24 10-10 2-17-2-24-3-8 3-17 4-24 3zm-8 19c11-5 20-4 32-10 11 5 21 6 32 10-10 1-22-1-32-4-12 4-23 5-32 4z" class="pine-frost"/>
+            </g>
+            <g id="village-spark">
+              <path d="M0-8C.7-2 2-.7 8 0 2 .7.7 2 0 8-.7 2-2 .7-8 0-2-.7-.7-2 0-8z"/>
+            </g>
+          </defs>
+          <path fill="url(#village-sky)" d="M0 0h1200v380H0z"/>
+          <g class="village-night-sky">
+            <circle cx="920" cy="85" r="83" fill="url(#village-moon-halo)"/>
+            <path d="M937 43a36 36 0 1 0 23 52 34 34 0 0 1-23-52z" fill="#f8e6ac"/>
+            <path d="M913 78h.1m4 10h.1m10 14h.1" stroke="#cbb67d" stroke-width="2.5" stroke-linecap="round" opacity=".52"/>
+            <g fill="#f7ebc2">
+              <use href="#village-spark" transform="translate(84 106) scale(.76)"/>
+              <use href="#village-spark" transform="translate(179 45) scale(.56)"/>
+              <use href="#village-spark" transform="translate(319 91) scale(1.15)"/>
+              <use href="#village-spark" transform="translate(549 56) scale(.62)"/>
+              <use href="#village-spark" transform="translate(688 115) scale(.75)"/>
+              <use href="#village-spark" transform="translate(802 57) scale(.49)"/>
+              <use href="#village-spark" transform="translate(982 61) scale(.66)"/>
+              <use href="#village-spark" transform="translate(1098 112)"/>
+              <use href="#village-spark" transform="translate(1146 39) scale(.55)"/>
+            </g>
+            <g fill="none" stroke-linecap="round" stroke="#e2eddb">
+              <path stroke-width="2.2" opacity=".76" d="M36 54h.1m91 25h.1m76 48h.1m45-94h.1m119 20h.1m54 98h.1m59-57h.1m137-66h.1m20 127h.1m104-85h.1m12 74h.1m104-29h.1m18-88h.1m86 117h.1m79-49h.1m27-49h.1m56 108h.1"/>
+              <path stroke-width="1.4" opacity=".53" d="M19 147h.1m69-104h.1m78 116h.1m81-67h.1m44 59h.1m101-71h.1m48-42h.1m82 78h.1m56 27h.1m76-68h.1m74-35h.1m52 62h.1m36 26h.1m44-69h.1m132 50h.1m79 32h.1m84-66h.1m33 41h.1"/>
+            </g>
+            <path d="M31 128c19-2 31-2 51-1m6 0 33 1m891-11 35-2m-27 9c31-2 57-2 79-1M612 67l14 1m8 0 9 1" fill="none" stroke="#a9c9c4" stroke-width="1.2" stroke-linecap="round" opacity=".28"/>
+          </g>
+          <g class="village-day-sky">
+            <circle cx="926" cy="78" r="83" fill="url(#village-sun-halo)"/>
+            <circle cx="926" cy="78" r="35" fill="#ffebac"/>
+            <path d="M135 98c22-2 29-5 49-7 8-13 24-13 35-5 13-3 22 1 27 7l41 5zm511-22 36-3c5-9 13-11 21-6 10-12 25-11 33 0 8-3 16 0 21 6l30 3zm351 40c33-2 41-3 55-5 9-8 21-10 31-4 15-13 33-12 43 0l38 9z" fill="#fffbeb" opacity=".82"/>
+          </g>
+          <path class="village-ridge-far" d="M0 186 35 165l29 9 42-33 26 4 41-24 34 22 37 6 47 21 34-11 52-37 21 9 35-23 58 37 51 10 32 18 48-28 52 12 51-34 42 20 22-8 33 15 45-29 24 8 32-19 30 15 47-12 35 26 33-8 59 32 35 4 34-13v171H0z"/>
+          <path class="village-ridge-snow" d="m105 141 27 4 41-24 34 22 37 6 10 5-45-4-12 3-24-17-14 17-17-3-13 5zm272-19 21 9 35-23 58 37 25 5-35 1-23-10-17-1-9-16-17 19-17-6-25 6zm343 15 22-14 42 20 22-8 33 15-32-7-20 9-25-7-20-13zm199-4 34-23 30 15 47-12 35 26-38-12-28 14-16-4-28-14-12 13z"/>
+          <path class="village-ridge-near" d="M0 211c64-36 125-28 181-14s92 23 159 5 117-34 175-16 102 25 162 11 142-32 215-13 98 28 154 9 110-25 154 2v151H0z"/>
+          <g class="village-forest-far">
+            <use href="#village-pine" transform="translate(12 240) scale(.82)"/>
+            <use href="#village-pine" transform="translate(70 224) scale(.55)"/>
+            <use href="#village-pine" transform="translate(108 227) scale(.68)"/>
+            <use href="#village-pine" transform="translate(150 231) scale(.48)"/>
+            <use href="#village-pine" transform="translate(215 239) scale(.65)"/>
+            <use href="#village-pine" transform="translate(264 242) scale(.47)"/>
+            <use href="#village-pine" transform="translate(307 242) scale(.6)"/>
+            <use href="#village-pine" transform="translate(353 239) scale(.75)"/>
+            <use href="#village-pine" transform="translate(395 230) scale(.49)"/>
+            <use href="#village-pine" transform="translate(437 226) scale(.67)"/>
+            <use href="#village-pine" transform="translate(495 237) scale(.44)"/>
+            <use href="#village-pine" transform="translate(535 243) scale(.66)"/>
+            <use href="#village-pine" transform="translate(582 244) scale(.46)"/>
+            <use href="#village-pine" transform="translate(624 241) scale(.54)"/>
+            <use href="#village-pine" transform="translate(674 235) scale(.66)"/>
+            <use href="#village-pine" transform="translate(725 224) scale(.53)"/>
+            <use href="#village-pine" transform="translate(764 228) scale(.74)"/>
+            <use href="#village-pine" transform="translate(812 219) scale(.49)"/>
+            <use href="#village-pine" transform="translate(851 225) scale(.62)"/>
+            <use href="#village-pine" transform="translate(914 230) scale(.55)"/>
+            <use href="#village-pine" transform="translate(952 240) scale(.67)"/>
+            <use href="#village-pine" transform="translate(993 243) scale(.56)"/>
+            <use href="#village-pine" transform="translate(1050 239) scale(.73)"/>
+            <use href="#village-pine" transform="translate(1098 233) scale(.5)"/>
+            <use href="#village-pine" transform="translate(1141 235) scale(.66)"/>
+            <use href="#village-pine" transform="translate(1193 241) scale(.82)"/>
+          </g>
+          <path class="village-hill" d="M0 225c106-23 165-13 238 9 69 21 124-1 197-9 112-12 171 38 273 18 70-14 130-39 224-20 83 17 133 10 174-1 33-9 72-7 94-3v161H0z"/>
+          <g class="village-forest-near">
+            <use href="#village-pine" transform="translate(9 277) scale(1.38)"/>
+            <use href="#village-pine" transform="translate(62 268) scale(.96)"/>
+            <use href="#village-pine" transform="translate(180 264) scale(.8)"/>
+            <use href="#village-pine" transform="translate(228 277) scale(.72)"/>
+            <use href="#village-pine" transform="translate(334 278) scale(.8)"/>
+            <use href="#village-pine" transform="translate(453 264) scale(.81)"/>
+            <use href="#village-pine" transform="translate(563 281) scale(.87)"/>
+            <use href="#village-pine" transform="translate(639 284) scale(.68)"/>
+            <use href="#village-pine" transform="translate(750 268) scale(.9)"/>
+            <use href="#village-pine" transform="translate(856 253) scale(.79)"/>
+            <use href="#village-pine" transform="translate(912 266) scale(.84)"/>
+            <use href="#village-pine" transform="translate(1012 276) scale(.78)"/>
+            <use href="#village-pine" transform="translate(1138 270) scale(1.12)"/>
+            <use href="#village-pine" transform="translate(1193 285) scale(1.44)"/>
+          </g>
+          <path fill="url(#village-drift)" d="M0 264c115-15 154-14 242 9 88 23 155-15 260-9s170 28 262 1 163 7 240 7c91 0 120-17 196-11v119H0z"/>
+          <path class="village-snowbank" d="M0 315c115-20 184-13 269 2s172 10 248-3 159-6 234 10c90 19 167-20 271-17 67 2 122 19 178 20v53H0z"/>
+          <path class="village-snowmarks" d="M18 284c20-3 41-5 59-6m53-7 20 1m105 26 26 3m107-13 29-2m83-8 25 1m44 17 20 2m110-9 27-3m84-12 43 2m128 14 23 1m73-7 30-5m52-7 24-1" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+          <path fill="url(#village-paper)" d="M0 0h1200v380H0z"/>
+        </svg>
+        <div id="house-row"></div>
+        <svg class="village-street" viewBox="0 0 1200 83" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="street-bed" d="M0 18c109 1 185-19 296-15 125 4 188 17 312 11S786-1 897 5s202 16 303 10v62H0z"/>
+          <path class="street-edge" d="M0 19c124 2 185-19 297-15 126 5 185 17 313 11S791 0 897 6s198 17 303 10m-1200 47c106 0 199-13 303-11 111 1 205 17 327 12 103-4 164-15 252-12 102 3 202 16 318 12" fill="none" stroke-width="3"/>
+          <path class="street-front" d="M0 68c110-1 196-15 303-13 105 2 204 17 326 11 106-4 167-14 254-11 104 3 198 16 317 12v16H0z"/>
+          <path class="street-tracks" d="M31 39c134-3 163-14 272-13s228 15 324 12 163-15 254-11 187 12 276 10" fill="none" stroke-linecap="round" stroke-dasharray="3 13 5 8" stroke-width="2"/>
+          <path class="street-edge" d="M37 76h39m64-8h18m55 2h26m167 2h19m5 0h10m268 5h35m54-8h16m122 1h31m194 6h52" fill="none" stroke-linecap="round" opacity=".58"/>
+        </svg>
+        <div id="droid-lane" aria-hidden="true"></div>
+        <div id="snow-layer" aria-hidden="true"></div>
+      </section>
+      <div class="postcard-caption">
+        <p id="village-guide">Pick a house to light its windows and read its story.</p>
+        <span aria-hidden="true" class="caption-flourish">✧</span>
+      </div>
+      <section id="house-card" aria-labelledby="house-name" hidden>
+        <h2 id="house-name"></h2>
+        <p id="house-description"></p>
+        <button class="postcard-button" id="close-card" type="button" aria-label="Close house card">Close</button>
+      </section>
+    </div>
+
+    <p id="village-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <footer class="postcard-footer">
+      <p><strong>How it was built.</strong> Parallel Factory Workstreams made the artwork, weather, interactions, and postcard, then brought them together in plain HTML, CSS, and JavaScript.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,651 @@
+:root {
+  color-scheme: dark;
+  --paper: #102d29;
+  --paper-edge: #0a211e;
+  --type: #fff5df;
+  --type-soft: #c4ddd2;
+  --rule: #527269;
+  --button-rule: #819b8e;
+  --stamp: #ffcbb9;
+  --button-bg: #173b34;
+  --button-hover: #245247;
+  --primary-bg: #a13042;
+  --primary-hover: #842237;
+  --primary-ink: #fff7ea;
+  --card-paper: #1b4139;
+  --focus: #ffdf9f;
+  --scene-focus: #773448;
+}
+
+:root[data-theme="day"] {
+  color-scheme: light;
+  --paper: #fbf4df;
+  --paper-edge: #e8e3ca;
+  --type: #193a32;
+  --type-soft: #39544b;
+  --rule: #809a8c;
+  --button-rule: #5e7b6f;
+  --stamp: #8b3040;
+  --button-bg: #fff9e9;
+  --button-hover: #e3ebd7;
+  --card-paper: #fcf7e9;
+  --focus: #7a2234;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  color: var(--type);
+  background:
+    radial-gradient(ellipse at 75% 0%, rgb(139 187 156 / .12), transparent 55%),
+    var(--paper-edge);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.postcard {
+  width: min(100% - 3rem, 80rem);
+  margin: clamp(1rem, 3.25vw, 3.5rem) auto;
+  padding: clamp(1rem, 2.4vw, 2.125rem);
+  border: 1px solid var(--rule);
+  border-radius: .75rem;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 6px, rgb(128 159 145 / .045) 6px 7px),
+    var(--paper);
+  box-shadow: 0 1.125rem 3.5rem rgb(2 25 20 / .2);
+}
+
+.postcard-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.postmark {
+  color: var(--stamp);
+  margin: 0 0 .42rem;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.postmark span {
+  display: inline-block;
+  margin-inline-end: .24rem;
+  font-size: 1rem;
+}
+
+.postcard h1 {
+  margin: 0;
+  font: 700 clamp(2.25rem, 5.2vw, 4.75rem)/.98 Georgia, serif;
+  letter-spacing: -.059em;
+}
+
+.postcard h1 small {
+  display: block;
+  margin-top: .65rem;
+  color: var(--type-soft);
+  font: italic 400 clamp(.95rem, 1.6vw, 1.225rem)/1.3 Georgia, serif;
+  letter-spacing: 0;
+}
+
+.postcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.postcard-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .43rem .8rem;
+  border: 1px solid var(--button-rule);
+  border-radius: .45rem;
+  color: var(--type);
+  background: var(--button-bg);
+  font: 700 .875rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.postcard-button:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.postcard-button--primary {
+  background: var(--primary-bg);
+  color: var(--primary-ink);
+  border-color: var(--stamp);
+}
+
+.postcard-button--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.postcard-button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--type);
+  border-color: var(--type);
+}
+
+.postcard-button[aria-pressed="true"]:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+
+.postcard-button:disabled {
+  cursor: default;
+}
+
+.postcard-button:focus-visible,
+#house-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.button-mark {
+  font-size: 1.18em;
+  line-height: 1;
+}
+
+.pause-mark {
+  width: .63em;
+  height: .65em;
+  border-inline: .15em solid currentColor;
+}
+
+.postcard-frame {
+  min-width: 0;
+}
+
+#village-scene {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+
+#snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.postcard-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem .15rem;
+  color: var(--type-soft);
+}
+
+.postcard-caption p,
+.postcard-footer p {
+  margin: 0;
+}
+
+.postcard-caption p {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.caption-flourish {
+  color: var(--stamp);
+}
+
+#house-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .3rem 1rem;
+  margin: 0 0 .65rem;
+  padding: .85rem 1rem;
+  color: var(--type);
+  border: 1px solid var(--rule);
+  border-inline-start: .25rem solid var(--stamp);
+  border-radius: .45rem;
+  background: var(--card-paper);
+}
+
+#house-name {
+  margin: 0;
+  font: 700 1.35rem/1.15 Georgia, serif;
+}
+
+#house-description {
+  grid-row: 2;
+  margin: 0;
+  color: var(--type-soft);
+}
+
+#close-card {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+}
+
+.postcard-footer {
+  margin-top: .2rem;
+  padding: .75rem .15rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--type-soft);
+  font-size: .8125rem;
+}
+
+.postcard-footer strong {
+  margin-inline-end: .2rem;
+  color: var(--type);
+}
+
+@media (max-width: 54rem) {
+  .postcard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 38rem) {
+  .postcard {
+    width: calc(100% - 1rem);
+    margin-block: .5rem;
+    padding: .75rem;
+  }
+
+  .postcard-header {
+    margin-bottom: .85rem;
+  }
+
+  .postcard-controls {
+    gap: .35rem;
+  }
+
+  .postcard-button {
+    padding-inline: .63rem;
+  }
+}
+
+/* The postcard has a fixed skyline and an expandable neighborhood below it. */
+#village-scene {
+  --sky-top: #142d32;
+  --sky-horizon: #4f7b76;
+  --ridge-far: #45646a;
+  --ridge-snow: #78928e;
+  --ridge-near: #345a58;
+  --forest-far: #315852;
+  --frost-far: #6d9287;
+  --forest-near: #234a42;
+  --frost-near: #9abbb0;
+  --village-hill: #528074;
+  --snow-upper: #9abcb1;
+  --snow-field: #7fa699;
+  --snow-bank: #91b6a9;
+  --snow-mark: #d0e4ce;
+  --street-bed: #6f9089;
+  --street-edge: #bad5c7;
+  --street-front: #8eb4a7;
+  --street-tracks: #476b61;
+  --village-focus: #fff4ce;
+  --village-ink: #143a33;
+  --scene-top: clamp(6.75rem, 13.2vw, 10.5rem);
+  --street-height: 4.625rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--snow-bank);
+  padding-block: var(--scene-top) var(--street-height);
+}
+
+html[data-theme="day"] #village-scene {
+  --sky-top: #93c6c0;
+  --sky-horizon: #f2e8c9;
+  --ridge-far: #91b2aa;
+  --ridge-snow: #e2ece0;
+  --ridge-near: #769f96;
+  --forest-far: #608b80;
+  --frost-far: #b7d3c1;
+  --forest-near: #426d5e;
+  --frost-near: #deead6;
+  --village-hill: #a1c3ae;
+  --snow-upper: #f1f5df;
+  --snow-field: #c6dfca;
+  --snow-bank: #d9ead5;
+  --snow-mark: #fff9e9;
+  --street-bed: #b3cdbb;
+  --street-edge: #f2f4dd;
+  --street-front: #d2e6cf;
+  --street-tracks: #759887;
+}
+
+.village-backdrop,
+.village-street {
+  position: absolute;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.village-backdrop {
+  inset: 0 0 auto auto;
+  height: calc(var(--scene-top) + clamp(9rem, 17.5vw, 14rem) + 1.25rem);
+  z-index: 0;
+}
+
+.sky-top { stop-color: var(--sky-top); }
+.sky-horizon { stop-color: var(--sky-horizon); }
+.drift-top { stop-color: var(--snow-upper); }
+.drift-bottom { stop-color: var(--snow-field); }
+.village-day-sky { display: none; }
+html[data-theme="day"] .village-night-sky { display: none; }
+html[data-theme="day"] .village-day-sky { display: inline; }
+.village-ridge-far { fill: var(--ridge-far); }
+.village-ridge-snow { fill: var(--ridge-snow); }
+.village-ridge-near { fill: var(--ridge-near); }
+.village-forest-far { --pine-body: var(--forest-far); --pine-frost: var(--frost-far); }
+.village-forest-near { --pine-body: var(--forest-near); --pine-frost: var(--frost-near); }
+.pine-body { fill: var(--pine-body); }
+.pine-frost { fill: var(--pine-frost); }
+.village-hill { fill: var(--village-hill); }
+.village-snowbank { fill: var(--snow-bank); }
+.village-snowmarks { stroke: var(--snow-mark); }
+
+.village-street {
+  inset: auto 0 0;
+  height: var(--street-height);
+  z-index: 1;
+}
+
+.street-bed { fill: var(--street-bed); }
+.street-edge { stroke: var(--street-edge); }
+.street-front { fill: var(--street-front); }
+.street-tracks { stroke: var(--street-tracks); }
+
+#house-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .6rem clamp(.125rem, .6vw, .75rem);
+  align-items: end;
+  padding-inline: clamp(.45rem, 2vw, 1.875rem);
+}
+
+#house-row > .house-button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: end center;
+  align-content: end;
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 0 .2rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gingerbread-house {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: center 95%;
+  transition: transform 180ms ease-out;
+}
+
+#house-row > .house-button:focus-visible {
+  outline: 2px solid var(--village-focus);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--village-ink);
+}
+
+@media (hover: hover) {
+  .house-button:hover .gingerbread-house { transform: translateY(-4px) rotate(-.8deg); }
+}
+
+.house-button:active .gingerbread-house { transform: scale(.98); }
+
+.house-number {
+  display: block;
+  min-width: 1.55rem;
+  padding: .08rem .28rem;
+  border: 1px solid #fff7de;
+  border-radius: .26rem;
+  background: #faf1d8;
+  color: #52362a;
+  box-shadow: 0 1px 0 #5b4837;
+  font: 700 .65rem/1.05 ui-monospace, Consolas, monospace;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gingerbread-house .house-window {
+  fill: #a2633e;
+  transition: fill 200ms ease-out, filter 200ms ease-out;
+}
+
+.house-button.is-lit .house-window {
+  fill: #ffd68a;
+  filter: drop-shadow(0 0 2px #ffac55) drop-shadow(0 0 7px #ffc15e);
+}
+
+.gingerbread-house .window-frame {
+  fill: none;
+  stroke: #fff0d1;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gingerbread-house .house-snow { fill: var(--street-edge); }
+
+#droid-lane {
+  position: absolute;
+  z-index: 3;
+  inset: auto .75rem .75rem;
+  height: calc(var(--street-height) - 1.25rem);
+  pointer-events: none;
+}
+
+#snow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  #village-scene { --scene-top: clamp(5.75rem, 20vw, 8rem); }
+  #house-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .village-backdrop { width: max(100%, 40rem); right: min(0px, calc((100% - 40rem) / -10)); }
+}
+
+@media (max-width: 300px) {
+  #house-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gingerbread-house,
+  .gingerbread-house .house-window { transition: none; }
+  .house-button:hover .gingerbread-house,
+  .house-button:active .gingerbread-house { transform: none; }
+}
+
+/* Decorative weather stays inside the scene and out of hit testing. */
+#snow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  --snow-color: #eefff7;
+  --snow-halo: #c9fff0;
+}
+
+html[data-theme="day"] #snow-layer {
+  --snow-color: #fff;
+  --snow-halo: #789b94;
+}
+
+.village-snowflake {
+  position: absolute;
+  inset: 0 auto 0 var(--snow-x);
+  width: var(--snow-size);
+  opacity: var(--snow-opacity);
+  pointer-events: none;
+  animation: village-snowfall var(--snow-duration) var(--snow-delay) linear infinite;
+}
+
+.village-snowflake::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--snow-color);
+  box-shadow: 0 0 var(--snow-size) var(--snow-halo);
+}
+
+@keyframes village-snowfall {
+  from { transform: translate(0, -12px); }
+  50% { transform: translate(var(--snow-sway), 50%); }
+  to { transform: translate(var(--snow-drift), calc(100% + 12px)); }
+}
+
+.roof-bulb {
+  animation-name: village-roof-twinkle;
+  animation-duration: var(--bulb-duration, 3.8s);
+  animation-delay: var(--bulb-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes village-roof-twinkle {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+html[data-motion="paused"] .village-snowflake,
+html[data-motion="paused"] .roof-bulb {
+  animation-play-state: paused;
+}
+
+@media (max-width: 37.5rem) {
+  .village-snowflake:nth-child(n + 29) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow-layer {
+    display: none;
+  }
+
+  .roof-bulb {
+    animation-name: none;
+  }
+}
+
+.village-droid-track {
+  --droid-size: clamp(2rem, 5.3vw, 3.8rem);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.village-droid-traveler {
+  position: absolute;
+  inset: auto var(--droid-size) 0 0;
+  transform: translateX(16%);
+}
+
+.village-droid-art {
+  display: block;
+  inline-size: var(--droid-size);
+  block-size: auto;
+}
+
+.village-droid-foot {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .village-droid-traveler {
+    animation: village-droid-cross 27s linear -4s infinite alternate;
+  }
+
+  .village-droid-art {
+    animation: village-droid-turn 54s step-end -4s infinite;
+  }
+
+  .village-droid-body {
+    animation: village-droid-bob .46s ease-in-out infinite alternate;
+  }
+
+  .village-droid-foot {
+    animation: village-droid-step .46s ease-in-out infinite alternate;
+  }
+
+  .village-droid-foot--near {
+    animation-direction: alternate-reverse;
+  }
+
+  html[data-motion="paused"] :is(.village-droid-traveler, .village-droid-art, .village-droid-body, .village-droid-foot) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes village-droid-cross {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes village-droid-turn {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+}
+
+@keyframes village-droid-bob {
+  from { transform: translateY(-.9px); }
+  to { transform: translateY(.35px); }
+}
+
+@keyframes village-droid-step {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
