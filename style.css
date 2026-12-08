@@ -346,6 +346,7 @@ html[data-theme="day"] #village-scene {
 .village-backdrop,
 .village-street {
   position: absolute;
+  inset-inline: 0;
   display: block;
   width: 100%;
   pointer-events: none;
@@ -353,7 +354,7 @@ html[data-theme="day"] #village-scene {
 }
 
 .village-backdrop {
-  inset: 0 0 auto auto;
+  inset: 0 0 auto;
   height: calc(var(--scene-top) + clamp(9rem, 17.5vw, 14rem) + 1.25rem);
   z-index: 0;
 }
@@ -489,7 +490,6 @@ html[data-theme="day"] .village-day-sky { display: inline; }
 @media (max-width: 760px) {
   #village-scene { --scene-top: clamp(5.75rem, 20vw, 8rem); }
   #house-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .village-backdrop { width: max(100%, 40rem); right: min(0px, calc((100% - 40rem) / -10)); }
 }
 
 @media (max-width: 300px) {
